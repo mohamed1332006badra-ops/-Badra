@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mohamed Ahmed Badra's Portfolio</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <!-- AOS (Animate On Scroll) -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <!-- Lottie Web Component -->
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js" defer></script>
+
+  <style>
+    :root{
+      --bg:#0f1220;        --text:#e9ecf1;      --muted:#b9c2d0;
+      --card:#121735;      --soft:#1a2045;     --border:rgba(255,255,255,.08);
+      --brand:#4f7dff;     --brand-2:#8a5cff;  --brand-3:#1ec8a5;
+      --grad:linear-gradient(135deg,var(--brand),var(--brand-2));
+      --radius:22px;       --shadow:0 10px 30px rgba(0,0,0,.25);
+    }
+    /* themes */
+    .theme-blue{ --brand:#4f7dff; --brand-2:#8a5cff; }
+    .theme-purple{ --brand:#8a5cff; --brand-2:#ff66b3; }
+    .theme-green{ --brand:#1ec8a5; --brand-2:#57ffa8; }
+    /* light / dark */
+    body{
+      font-family:"Cairo",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--bg); color:var(--text); line-height:1.7;
+      overflow-x:hidden; transition:background .4s,color .4s;
+    }
+    body.light{ --bg:#f6f8ff; --text:#0c1222; --muted:#4c5570; --card:#ffffff; --soft:#eaf0ff; --border:rgba(10,20,40,.08); }
+    a{ color:inherit; text-decoration:none }
+    img{ max-width:100%; display:block }
+    .container{ width:min(1100px,92%); margin-inline:auto }
+    .btn{
+      display:inline-block; padding:12px 18px; border-radius:999px; border:1px solid var(--border);
+      background:var(--grad); color:white; font-weight:700; box-shadow:var(--shadow); transform:translateZ(0);
+      transition:transform .2s,filter .2s,opacity .2s;
+    }
+    .btn:hover{ transform:translateY(-2px) }
+    .btn.ghost{ background:transparent; color:var(--text); border-color:var(--border) }
+    .section{ padding:70px 0 }
+    .title{ font-size: clamp(26px,3vw,34px); margin-bottom:30px; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; text-align:center; }
+    .muted{ color:var(--muted) }
+
+    /* navbar */
+    .nav{ position:sticky; top:0; z-index:50; backdrop-filter:saturate(140%) blur(12px);
+      background:color-mix(in oklab, var(--bg) 80%, transparent); border-bottom:1px solid var(--border) }
+    .nav .wrap{ display:flex; align-items:center; justify-content:space-between; padding:12px 0 }
+    .brand{ display:flex; gap:10px; align-items:center; font-weight:800 }
+    .brand .dot{ width:14px; height:14px; border-radius:50%; background:var(--grad); box-shadow:0 0 25px color-mix(in oklab, var(--brand) 60%, transparent) }
+    .tools{ display:flex; gap:8px; align-items:center }
+    .chip{
+      border:1px solid var(--border); background:var(--card); color:var(--text);
+      padding:8px 12px; border-radius:999px; cursor:pointer; font-weight:700;
+    }
+    .theme-picker{ display:flex; gap:6px; align-items:center; padding:6px 10px; border:1px solid var(--border); border-radius:999px; background:var(--card) }
+    .swatch{ width:16px; height:16px; border-radius:50%; border:1px solid var(--border); cursor:pointer }
+    .swatch.blue{ background:linear-gradient(135deg,#4f7dff,#8a5cff) }
+    .swatch.purple{ background:linear-gradient(135deg,#8a5cff,#ff66b3) }
+    .swatch.green{ background:linear-gradient(135deg,#1ec8a5,#57ffa8) }
+
+    /* hero */
+    .hero{ padding:85px 0 40px; position:relative; overflow:hidden }
+    .hero .grid{ display:grid; grid-template-columns:1.15fr .85fr; gap:30px; align-items:center }
+    .hero .card{
+      background:linear-gradient(180deg, color-mix(in oklab,var(--card) 90%, transparent), color-mix(in oklab,var(--soft) 70%, transparent));
+      border:1px solid var(--border); border-radius:calc(var(--radius) + 8px); padding:30px; box-shadow:var(--shadow)
+    }
+    .headline{ font-size: clamp(28px,4vw,44px); font-weight:800; margin:0 0 10px }
+    .typing{ font-weight:800; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent }
+    .hero .actions{ display:flex; gap:12px; flex-wrap:wrap; margin-top:18px }
+    .hero .avatar{
+      aspect-ratio:1; border-radius:24px; overflow:hidden; border:1px solid var(--border);
+      background:var(--card); box-shadow:var(--shadow)
+    }
+
+    /* skills */
+    .skills{ display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:14px }
+    .skill{
+      padding:16px; border-radius:16px; border:1px solid var(--border); background:var(--card);
+      display:flex; align-items:center; justify-content:center; font-weight:800;
+      box-shadow:0 6px 18px rgba(0,0,0,.12); transition:transform .2s;
+    }
+    .skill:hover{ transform:translateY(-4px) }
+
+    /* services */
+    .services{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px }
+    .service{ background:var(--card); border:1px solid var(--border); border-radius:18px; padding:18px; box-shadow:var(--shadow) }
+    .service h3{ margin:10px 0 6px; font-size:18px }
+
+    /* timeline */
+    .timeline{ position:relative; padding:10px 0 10px 0 }
+    .timeline::before{ content:""; position:absolute; inset-inline-start:calc(50% - 1px); width:2px; height:100%; background:linear-gradient(var(--brand),var(--brand-2)); opacity:.4 }
+    .tl{
+      display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start; margin:20px 0
+    }
+    .tl .item{
+      background:var(--card); border:1px solid var(--border); border-radius:16px; padding:16px; position:relative; box-shadow:var(--shadow)
+    }
+    .tl .item::after{
+      content:""; position:absolute; top:18px; width:12px; height:12px; border-radius:50%;
+      background:var(--brand); box-shadow:0 0 0 4px color-mix(in oklab, var(--brand) 30%, transparent);
+    }
+    .tl .left{ grid-column:1; margin-inline-end:26px }
+    .tl .left::after{ inset-inline-end:-32px }
+    .tl .right{ grid-column:2; margin-inline-start:26px }
+    .tl .right::after{ inset-inline-start:-32px }
+    @media (max-width:900px){
+      .hero .grid{ grid-template-columns:1fr }
+      .timeline::before{ inset-inline-start:6px; }
+      .tl{ grid-template-columns:1fr }
+      .tl .item{ margin-inline-start:26px }
+      .tl .item::after{ inset-inline-start:-32px }
+    }
+
+    /* projects */
+    .projects{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px }
+    .project{
+      background:var(--card); border:1px solid var(--border); border-radius:18px; overflow:hidden; box-shadow:var(--shadow); transform:translateZ(0)
+    }
+    .project .thumb{ aspect-ratio:16/10; overflow:hidden }
+    .project .thumb img{ width:100%; height:100%; object-fit:cover; transform:scale(1.04); transition:transform .4s }
+    .project:hover .thumb img{ transform:scale(1.1) }
+    .project .pad{ padding:16px }
+    .tags{ display:flex; gap:8px; flex-wrap:wrap; margin-top:8px }
+    .tag{ padding:6px 10px; border-radius:999px; border:1px solid var(--border); font-size:12px; color:var(--muted) }
+    .project .row{ display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:12px }
+
+    /* testimonials */
+    .testimonials{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px }
+    .t-card{ background:var(--card); border:1px solid var(--border); border-radius:18px; padding:18px; box-shadow:var(--shadow); text-align:center }
+    .t-card img{ width:74px; height:74px; border-radius:50%; margin:0 auto 10px; border:3px solid color-mix(in oklab,var(--brand) 60%, transparent) }
+
+    /* gallery + lightbox */
+    .gallery{ display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px }
+    .gallery a{ border-radius:14px; overflow:hidden; display:block; border:1px solid var(--border) }
+    .lightbox{ position:fixed; inset:0; background:rgba(0,0,0,.7); display:none; align-items:center; justify-content:center; padding:20px; z-index:60 }
+    .lightbox.open{ display:flex }
+    .lightbox .inner{ background:var(--card); padding:10px; border-radius:16px; border:1px solid var(--border); max-width:min(92vw,1000px) }
+    .close{ position:absolute; top:18px; inset-inline-end:18px; font-size:28px; cursor:pointer }
+
+    /* footer */
+    footer{ border-top:1px solid var(--border); padding:28px 0; color:var(--muted); text-align:center }
+
+    /* subtle float bg elements */
+    .blur{
+      position:absolute; width:420px; height:420px; border-radius:50%;
+      filter:blur(90px); opacity:.25; z-index:-1;
+      background:radial-gradient(closest-side, var(--brand), transparent 70%);
+      animation:float 12s ease-in-out infinite alternate
+    }
+    .blur.one{ top:-80px; inset-inline-end:-80px }
+    .blur.two{ bottom:-120px; inset-inline-start:-80px; animation-duration:15s }
+    @keyframes float{ to{ transform:translateY(30px) scale(1.05) } }
+  </style>
+</head>
+<body class="theme-blue light">
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="container wrap">
+      <div class="brand"><span class="dot"></span> Mohamed Ahmad Badra </div>
+      <div class="tools">
+        <div class="theme-picker">
+          <span class="muted" style="font-size:12px">the theme:</span>
+          <span class="swatch blue" title="Blue" data-theme="blue"></span>
+          <span class="swatch purple" title="Purple" data-theme="purple"></span>
+          <span class="swatch green" title="Green" data-theme="green"></span>
+        </div>
+        <button id="mode" class="chip">🌙 dark</button>
+        <a href="#contact" class="chip">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero container">
+    <div class="blur one"></div><div class="blur two"></div>
+    <div class="grid">
+      <div class="card" data-aos="fade-up">
+        <p class="muted" style="margin:0 0 6px">Hello, I am</p>
+        <h1 class="headline">Mohamed Ahmed Badra  — <span class="typing" id="typing"></span></h1>
+        <p class="muted">Student at the college<b>Computers</b> At Cairo University. I design modern and responsive interfaces with attention to an engaging experience and smooth motion.</p>
+        <div class="actions">
+          <a class="btn" href="#projects">Explore my works</a>
+          <a class="btn ghost" href="cv.pdf" download>Download the resume</a>
+        </div>
+      </div>
+      <div class="avatar" data-aos="zoom-in">
+        <img src="https://image2url.com/images/1758232699827-fd499b88-973c-4b21-9bc0-f8c35312193a.jpg" alt="Profile picture/avatar">
+      </div>
+    </div>
+  </header>
+
+  <!-- SKILLS -->
+  <section class="section container" id="skills">
+    <h2 class="title" data-aos="fade-up">Skills</h2>
+    <div class="skills" data-aos="fade-up" data-aos-delay="100">
+      <div class="skill">HTML5</div>
+      <div class="skill">CSS3</div>
+      <div class="skill">JavaScript (ES6+)</div>
+      <div class="skill">React</div>
+      <div class="skill">Vue</div>
+      <div class="skill">Tailwind</div>
+      <div class="skill">Git/GitHub</div>
+      <div class="skill">Firebase</div>
+    </div>
+  </section>
+
+  <!-- SERVICES with Lottie -->
+  <section class="section container" id="services">
+    <h2 class="title" data-aos="fade-up">The services</h2>
+    <div class="services">
+      <div class="service" data-aos="zoom-in">
+        <lottie-player src="https://assets6.lottiefiles.com/packages/lf20_q5pk6p1k.json" background="transparent" speed="1" loop autoplay style="width:100%;height:140px"></lottie-player>
+        <h3>Web interface development</h3>
+        <p class="muted">Convert the design into clean, fast, and responsive code that supports all browsers.</p>
+      </div>
+      <div class="service" data-aos="zoom-in" data-aos-delay="120">
+        <lottie-player src="https://assets4.lottiefiles.com/packages/lf20_GjhcdO.json" background="transparent" speed="1" loop autoplay style="width:100%;height:140px"></lottie-player>
+        <h3>UI/UX And improving the experience</h3>
+        <p class="muted">User flow planning, color/typography choices with nice motion.</p>
+      </div>
+      <div class="service" data-aos="zoom-in" data-aos-delay="220">
+        <lottie-player src="https://assets4.lottiefiles.com/packages/lf20_EzPrWK.json" background="transparent" speed="1" loop autoplay style="width:100%;height:140px"></lottie-player>
+        <h3> Performance and SEO</h3>
+        <p class="muted">Image compression, caching, improving loading speed, and search engine optimization.
+</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="section container" id="timeline">
+    <h2 class="title" data-aos="fade-up">Experience and Education</h2>
+    <div class="timeline">
+      <div class="tl">
+        <div class="item left" data-aos="fade-right">
+          <b>2022 - Now</b><br>Student at the Faculty of Computer Science — Cairo University
+          <div class="muted">Academic projects in web, algorithms, and data structures.</div>
+        </div>
+        <div class="item right" data-aos="fade-left">
+          <b>Summer 2024</b><br>Summer internship — local software company
+          <div class="muted">Building Interfaces React and integrated with API + Documentation writing.</div>
+        </div>
+        <div class="item left" data-aos="fade-right">
+          <b>2024</b><br>Cairo University Hackathon — Second place
+          <div class="muted">Fast reservations application with Firebase Material UI.</div>
+        </div>
+        <div class="item right" data-aos="fade-left">
+          <b>2025</b><br> Online Certificates
+
+          <div class="muted">HTML/CSS Advanced, JavaScript، React، Fundamentals UX (Udemy/Coursera).</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section container" id="projects">
+    <h2 class="title" data-aos="fade-up">The projects</h2>
+    <div class="projects">
+      <article class="project" data-aos="fade-up">
+        <div class="thumb"><img src="https://khamsat.hsoubcdn.com/images/services/2418813/fcdf97a7068baa7493123492f8c208fe.jpg" alt=""></div>
+        <div class="pad">
+          <h3>Integrated online store</h3>
+          <p class="muted">Basket, coupons, local storage, and dark/light.</p>
+          <div class="tags">
+            <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span>
+          </div>
+          <div class="row">
+            <a class="btn" href="#" target="_blank">Live broadcast</a>
+            <a class="btn ghost" href="#" target="_blank">GitHub</a>
+          </div>
+        </div>
+      </article>
+      <article class="project" data-aos="fade-up" data-aos-delay="120">
+        <div class="thumb"><img src="https://as1.ftcdn.net/v2/jpg/10/95/86/78/1000_F_1095867891_kSgy42YAwopwuEfvBIr4uJVCxFGG8sDi.jpg" alt=""></div>
+        <div class="pad">
+          <h3>Data Dashboard</h3>
+          <p class="muted">Tables + filters + interactive charts.</p>
+          <div class="tags">
+            <span class="tag">React</span><span class="tag">Charts</span>
+          </div>
+          <div class="row">
+            <a class="btn" href="#" target="_blank">Live broadcast</a>
+            <a class="btn ghost" href="#" target="_blank">GitHub</a>
+          </div>
+        </div>
+      </article>
+      <article class="project" data-aos="fade-up" data-aos-delay="200">
+        <div class="thumb"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/80350b103610391.5f50bc28800a2.jpg" alt=""></div>
+        <div class="pad">
+          <h3>Advanced task application</h3>
+          <p class="muted">Drag and drop, categories, and statistics.</p>
+          <div class="tags">
+            <span class="tag">Vue</span><span class="tag">Firebase</span>
+          </div>
+          <div class="row">
+            <a class="btn" href="#" target="_blank">Live broadcast</a>
+            <a class="btn ghost" href="#" target="_blank">GitHub</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section container" id="testimonials">
+    <h2 class="title" data-aos="fade-up">Customer opinions</h2>
+    <div class="testimonials">
+      <div class="t-card" data-aos="zoom-in">
+        <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="">
+        <b>Ahmed Ali</b>
+        <p class="muted">Fast execution and beautiful, comfortable interfaces👏</p>
+      </div>
+      <div class="t-card" data-aos="zoom-in" data-aos-delay="120">
+        <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="">
+        <b>Sarah Mohamed</b>
+        <p class="muted">A wonderful experience and excellent communication throughout the project.💯</p>
+      </div>
+      <div class="t-card" data-aos="zoom-in" data-aos-delay="220">
+        <img src="https://randomuser.me/api/portraits/men/7.jpg" alt="">
+        <b>Khaled Youssef</b>
+        <p class="muted">Clear performance improvements and commitment to deadlines✅</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY + LIGHTBOX -->
+  <section class="section container" id="gallery">
+    <h2 class="title" data-aos="fade-up">Photo Exhibition</h2>
+    <div class="gallery" data-aos="fade-up">
+      <a href="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1500&auto=format&fit=crop" class="g">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=600&auto=format&fit=crop" alt="">
+      </a>
+      <a href="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1500&auto=format&fit=crop" class="g">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=600&auto=format&fit=crop" alt="">
+      </a>
+      <a href="https://images.unsplash.com/photo-1559136555-9303baea8ebd?q=80&w=1500&auto=format&fit=crop" class="g">
+        <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?q=80&w=600&auto=format&fit=crop" alt="">
+      </a>
+      <a href="https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=1500&auto=format&fit=crop" class="g">
+        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=600&auto=format&fit=crop" alt="">
+      </a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section container" id="contact">
+    <h2 class="title" data-aos="fade-up">Contact me</h2>
+    <form id="contactForm" class="service" style="max-width:700px;margin-inline:auto" data-aos="fade-up">
+      <div style="display:grid; gap:12px; grid-template-columns:1fr 1fr">
+        <input required name="name" placeholder="The name" style="padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--soft);color:var(--text)">
+        <input required type="email" name="email" placeholder="The mail" style="padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--soft);color:var(--text)">
+        <a href="https://wa.me/+201016731179">اتصل بنا</a>
+      </div>
+      <textarea required name="msg" rows="5" placeholder="Write your message..." style="margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--soft);color:var(--text);width:100%"></textarea>
+      <div style="display:flex; gap:10px; margin-top:12px; justify-content:flex-end">
+        <button type="reset" class="btn ghost">Depletion</button>
+        <button type="submit" class="btn">Send</button>
+      </div>
+      <p id="formNote" class="muted" style="margin-top:8px"></p>
+    </form>
+  </section>
+
+  <footer>
+    © 2025 — Mohammed Ahmed Badra. All rights reserved.
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div id="lb" class="lightbox" aria-hidden="true">
+    <span class="close" id="lbClose">×</span>
+    <div class="inner"><img id="lbImg" src="" alt=""></div>
+  </div>
+
+  <!-- AOS -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <script>
+    // ====== AOS init
+    AOS.init({ duration: 700, once: true });
+
+    // ====== Theme (color) switching
+    const root = document.documentElement;
+    const body = document.body;
+    document.querySelectorAll('.swatch').forEach(s=>{
+      s.addEventListener('click', ()=>{
+        body.classList.remove('theme-blue','theme-purple','theme-green');
+        const t = s.dataset.theme;
+        body.classList.add('theme-'+t);
+        localStorage.setItem('themeColor', t);
+      });
+    });
+    // ====== Light/Dark toggle
+    const modeBtn = document.getElementById('mode');
+    function setMode(m){ body.classList.toggle('light', m==='light'); modeBtn.textContent = body.classList.contains('light') ? '🌙 dark' : '☀️ Opening'; localStorage.setItem('mode', body.classList.contains('light')?'light':'dark'); }
+    modeBtn.addEventListener('click', ()=> setMode(body.classList.contains('light')?'dark':'light'));
+
+    // restore prefs
+    const savedTheme = localStorage.getItem('themeColor')||'blue';
+    body.classList.add('theme-'+savedTheme);
+    const savedMode = localStorage.getItem('mode')||'light';
+    setMode(savedMode);
+
+    // ====== Typing effect
+    const roles = ["Front-End Developer","UI/UX Enthusiast","Performance Oriented","Responsive Design Lover"].map(r=>r.replaceAll('-', '-'));
+    const typingEl = document.getElementById('typing');
+    let ri=0, ci=0, deleting=false;
+    function tick(){
+      const full=roles[ri];
+      typingEl.textContent = full.slice(0,ci);
+      if(!deleting && ci < full.length){ ci++; }
+      else if(deleting && ci>0){ ci--; }
+      else if(ci===full.length){ deleting=true; setTimeout(tick, 1100); return; }
+      else if(ci===0){ deleting=false; ri=(ri+1)%roles.length; }
+      setTimeout(tick, deleting?55:75);
+    }
+    tick();
+
+    // ====== Gallery Lightbox
+    const lb = document.getElementById('lb'), lbImg=document.getElementById('lbImg'), lbClose=document.getElementById('lbClose');
+    document.querySelectorAll('.gallery .g').forEach(a=>{
+      a.addEventListener('click', (e)=>{ e.preventDefault(); lbImg.src=a.href; lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); })
+    });
+    lbClose.addEventListener('click', ()=>{ lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); lbImg.src=""; });
+    lb.addEventListener('click', (e)=>{ if(e.target===lb) lbClose.click(); });
+    document.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && lb.classList.contains('open')) lbClose.click(); });
+
+    // ====== Contact (mailto fallback)
+    document.getElementById('contactForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const name = fd.get('name'), email = fd.get('email'), msg = fd.get('msg');
+      const subject = encodeURIComponent("A message from the portfolio — " + name);
+      const body = encodeURIComponent(msg + "\n\n— " + name + " ("+email+")");
+      const note = document.getElementById('formNote');
+      window.location.href = `mailto:youremail@example.com?subject=${subject}&body=${body}`;
+      note.textContent = "The email program has been opened to send the message. Change the email in the code to your personal email..";
+    });
+  </script>
+</body>
+</html>
